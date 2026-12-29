@@ -66,20 +66,20 @@
       "munito": {
         "baseUrl": "https://api.munito.ai/inference/v1",
         "api": "openai-completions",
-        "defaultModel": "zai-org/glm-5.3-flash",
+        "defaultModel": "deepseek-ai/deepseek-v4.1-flash-1214",
         "models": [
           {
-            "id": "zai-org/glm-5.3-flash",
-            "name": "GLM-5.3-Flash",
+            "id": "deepseek-ai/deepseek-v4.1-flash-1214",
+            "name": "DeepSeek-V4.1-Flash-1214",
             "reasoning": true,
             "input": ["text", "image"],
             "contextWindow": 1048576,
             "maxTokens": 943718,
             "cost": {
-              "input": 0.13,
-              "output": 0.45,
-              "cacheRead": 0.027,
-              "cacheWrite": 0.13
+              "input": 0.23,
+              "output": 0.9,
+              "cacheRead": 0.0045,
+              "cacheWrite": 0.23
             },
             "compat": {
               "supportedReasoningEfforts": ["none", "low", "high", "max"],
@@ -88,17 +88,17 @@
             }
           },
           {
-            "id": "deepseek-ai/deepseek-v4-flash",
-            "name": "DeepSeek-V4-Flash",
+            "id": "munito/deepseek-v4.1-flash-1017-abliterated",
+            "name": "DeepSeek-V4.1-Flash-1017 Abliterated",
             "reasoning": true,
-            "input": ["text"],
+            "input": ["text", "image"],
             "contextWindow": 1048576,
             "maxTokens": 943718,
             "cost": {
-              "input": 0.099,
-              "output": 0.25,
-              "cacheRead": 0.019,
-              "cacheWrite": 0.099
+              "input": 0.3,
+              "output": 1,
+              "cacheRead": 0.02,
+              "cacheWrite": 0.3
             },
             "compat": {
               "supportedReasoningEfforts": ["none", "low", "high", "max"],
@@ -124,64 +124,26 @@
               "supportsPromptCacheKey": true,
               "thinkingFormat": "openai"
             }
-          },
-          {
-            "id": "qwen/qwen3.8-27b",
-            "name": "Qwen3.8-27B",
-            "reasoning": true,
-            "input": ["text", "image"],
-            "contextWindow": 262144,
-            "maxTokens": 235929,
-            "cost": {
-              "input": 0.18,
-              "output": 2.4,
-              "cacheRead": 0.05,
-              "cacheWrite": 0.18
-            },
-            "compat": {
-              "supportedReasoningEfforts": ["none", "low", "medium", "xhigh"],
-              "supportsPromptCacheKey": true,
-              "thinkingFormat": "openai"
-            }
-          },
-          {
-            "id": "aleph-alpha/kolibri-1",
-            "name": "Kolibri 1",
-            "reasoning": true,
-            "input": ["text"],
-            "contextWindow": 1048576,
-            "maxTokens": 943718,
-            "cost": {
-              "input": 0.13,
-              "output": 0.51,
-              "cacheRead": 0.078,
-              "cacheWrite": 0.13
-            },
-            "compat": {
-              "supportedReasoningEfforts": ["none", "low", "medium", "high"],
-              "supportsPromptCacheKey": true,
-              "thinkingFormat": "openai"
-            }
           }
         ]
       },
       "munito-eu": {
         "baseUrl": "https://api.eu.munito.ai/inference/v1",
         "api": "openai-completions",
-        "defaultModel": "zai-org/glm-5.3-flash",
+        "defaultModel": "deepseek-ai/deepseek-v4.1-flash-1214",
         "models": [
           {
-            "id": "zai-org/glm-5.3-flash",
-            "name": "GLM-5.3-Flash",
+            "id": "deepseek-ai/deepseek-v4.1-flash-1214",
+            "name": "DeepSeek-V4.1-Flash-1214",
             "reasoning": true,
             "input": ["text", "image"],
             "contextWindow": 1048576,
             "maxTokens": 943718,
             "cost": {
-              "input": 0.15,
-              "output": 0.5,
-              "cacheRead": 0.03,
-              "cacheWrite": 0.15
+              "input": 0.3,
+              "output": 1.2,
+              "cacheRead": 0.01,
+              "cacheWrite": 0.3
             },
             "compat": {
               "supportedReasoningEfforts": ["none", "low", "high", "max"],
@@ -190,17 +152,17 @@
             }
           },
           {
-            "id": "deepseek-ai/deepseek-v4-flash",
-            "name": "DeepSeek-V4-Flash",
+            "id": "munito/deepseek-v4.1-flash-1017-abliterated",
+            "name": "DeepSeek-V4.1-Flash-1017 Abliterated",
             "reasoning": true,
-            "input": ["text"],
+            "input": ["text", "image"],
             "contextWindow": 1048576,
             "maxTokens": 943718,
             "cost": {
-              "input": 0.11,
-              "output": 0.28,
-              "cacheRead": 0.022,
-              "cacheWrite": 0.11
+              "input": 0.3,
+              "output": 1,
+              "cacheRead": 0.02,
+              "cacheWrite": 0.3
             },
             "compat": {
               "supportedReasoningEfforts": ["none", "low", "high", "max"],
@@ -223,44 +185,6 @@
             },
             "compat": {
               "supportedReasoningEfforts": ["none", "low", "high", "max"],
-              "supportsPromptCacheKey": true,
-              "thinkingFormat": "openai"
-            }
-          },
-          {
-            "id": "qwen/qwen3.8-27b",
-            "name": "Qwen3.8-27B",
-            "reasoning": true,
-            "input": ["text", "image"],
-            "contextWindow": 262144,
-            "maxTokens": 235929,
-            "cost": {
-              "input": 0.2,
-              "output": 2.7,
-              "cacheRead": 0.11,
-              "cacheWrite": 0.2
-            },
-            "compat": {
-              "supportedReasoningEfforts": ["none", "low", "medium", "xhigh"],
-              "supportsPromptCacheKey": true,
-              "thinkingFormat": "openai"
-            }
-          },
-          {
-            "id": "aleph-alpha/kolibri-1",
-            "name": "Kolibri 1",
-            "reasoning": true,
-            "input": ["text"],
-            "contextWindow": 1048576,
-            "maxTokens": 943718,
-            "cost": {
-              "input": 0.16,
-              "output": 0.56,
-              "cacheRead": 0.094,
-              "cacheWrite": 0.16
-            },
-            "compat": {
-              "supportedReasoningEfforts": ["none", "low", "medium", "high"],
               "supportsPromptCacheKey": true,
               "thinkingFormat": "openai"
             }

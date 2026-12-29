@@ -7,6 +7,9 @@ limits, the input types, the reasoning levels and the standard prices of each mo
 belongs in models.json when it calls tools and its context window has room for an OpenClaw turn. OpenClaw shows
 each model of models.json to each key, so a model that is absent from the public feed does not belong in
 models.json.
+
+``omitted`` in models.json names each model that the package does not list on purpose, with the reason, such as a
+deprecated model. The check does not ask for such a model, and it fails when no host sells it any more.
 """
 
 from __future__ import annotations
@@ -73,10 +76,16 @@ def differences(data: dict[str, Any], feeds: dict[str, dict[str, dict[str, Any]]
     """Each difference between models.json and the feeds, as one sentence."""
     found: list[str] = []
     listed = {model["id"]: model for model in data["models"]}
+    omitted = data.get("omitted", {})
     for provider, feed in feeds.items():
         for model_id, sold in feed.items():
-            if sold["tools"] and sold["context"] >= MIN_CONTEXT and model_id not in listed:
+            if sold["tools"] and sold["context"] >= MIN_CONTEXT and model_id not in listed and model_id not in omitted:
                 found.append(f"{model_id}: {provider} sells it, and models.json does not have it")
+    for model_id in omitted:
+        if model_id in listed:
+            found.append(f"{model_id}: models.json lists it and omits it, so remove one of the two")
+        elif not any(model_id in feed for feed in feeds.values()):
+            found.append(f"{model_id}: no host sells it, so remove it from omitted")
     for model_id, model in listed.items():
         sold_on = [feed[model_id] for feed in feeds.values() if model_id in feed]
         if not sold_on:
