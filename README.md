@@ -34,7 +34,7 @@ In a script, keep the key in `MUNITO_API_KEY` and save only a reference to it:
 openclaw onboard --non-interactive --accept-risk --auth-choice munito-api-key --secret-input-mode ref
 ```
 
-Onboarding sets the first model of the `munito` provider as the default model.
+Onboarding sets the first model of the `munito` provider as the default model: DeepSeek-V4.1-Flash-1214.
 
 ## Providers
 
@@ -50,8 +50,20 @@ For the EU provider, use `--provider munito-eu`.
 Put the provider before the model ID:
 
 ```bash
-openclaw agent exec --model munito-eu/zai-org/glm-5.3-flash "Summarize README.md"
+openclaw agent exec --model munito-eu/deepseek-ai/deepseek-v4.1-flash-1214 "Summarize README.md"
 ```
+
+## Models
+
+| Model | Context | Input |
+|---|---|---|
+| `deepseek-ai/deepseek-v4.1-flash-1214` | 1,048,576 | Text, images |
+| `munito/deepseek-v4.1-flash-1017-abliterated` | 1,048,576 | Text, images |
+| `deepseek-ai/deepseek-v4.1-flash-1017` | 1,048,576 | Text, images |
+
+DeepSeek-V4.1-Flash-1214 is the recommended model.
+DeepSeek-V4.1-Flash-1017 is deprecated: on 2027-01-05 its ID becomes an alias of DeepSeek-V4.1-Flash-1214. Use DeepSeek-V4.1-Flash-1214 instead.
+The plugin does not add a model that is already deprecated. See [Deprecations](https://docs.munito.ai/deprecations).
 
 The prices of the models are at [docs.munito.ai/models](https://docs.munito.ai/models).
 OpenClaw uses the same prices to show the cost of each turn.
@@ -101,6 +113,7 @@ The model rows come from `models.json`. A model is on a provider when its `price
 
 A check in CI makes the same comparison each day.
 The plugin lists each Munito AI model that calls tools and has a context window of 64,000 tokens or more.
+`omitted` in `models.json` names each such model that the plugin does not list on purpose, with the reason, such as a deprecated model.
 
 ## License
 
